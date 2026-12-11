@@ -220,4 +220,73 @@
 </script>
 
 </body>
+    <div class="donate-box" style="max-width: 400px; margin: 20px auto; padding: 20px; background: #1e1e24; color: #fff; border-radius: 12px; font-family: sans-serif;">
+    <h3 style="margin-top: 0;">Покупка доната</h3>
+    
+    <label>Ваш ник на сервере:</label>
+    <input type="text" id="playerNick" placeholder="Например: AhiLeS" style="width: 100%; padding: 10px; margin: 8px 0 15px; border-radius: 6px; border: none; box-sizing: border-box;">
+
+    <label>Выберите товар:</label>
+    <select id="productSelect" style="width: 100%; padding: 10px; margin: 8px 0 15px; border-radius: 6px; border: none;">
+        <!-- Замени value на реальные ID твоих товаров из панели EasyDonate -->
+        <option value="ID_ТОВАРА_1">Привилегия VIP — 99 ₽</option>
+        <option value="ID_ТОВАРА_2">Привилегия Атлас — 299 ₽</option>
+        <option value="ID_ТОВАРА_3">Кейс с донатом — 49 ₽</option>
+    </select>
+
+    <button onclick="buyDonate()" id="payBtn" style="width: 100%; padding: 12px; background: #ff9800; color: #000; font-weight: bold; border: none; border-radius: 6px; cursor: pointer;">
+        Перейти к оплате
+    </button>
+    <p id="payError" style="color: #ff5252; font-size: 14px; margin-top: 10px;"></p>
+</div>
+
+<script>
+const SHOP_KEY = "f9fc929a6b13cf54715a66075fdec6c5";
+const SERVER_ID = 144025;
+
+async function buyDonate() {
+    const nick = document.getElementById("playerNick").value.trim();
+    const productId = document.getElementById("productSelect").value;
+    const errorEl = document.getElementById("payError");
+    const btn = document.getElementById("payBtn");
+
+    errorEl.textContent = "";
+
+    if (!nick || nick.length < 3) {
+        errorEl.textContent = "Введите корректный игровой ник!";
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "Создаем ссылку на оплату...";
+
+    try {
+        // Формируем параметры: {"ID_товара": 1}
+        const productsJson = encodeURIComponent(JSON.stringify({ [productId]: 1 }));
+        const url = `https://easydonate.ru{encodeURIComponent(nick)}&server_id=${SERVER_ID}&products=${productsJson}`;
+
+        const response = await fetch(url, {
+            method: "GET",
+            headers: {
+                "Shop-Key": SHOP_KEY
+            }
+        });
+
+        const data = await response.json();
+
+        if (data.success && data.response && data.response.url) {
+            // Перенаправляем игрока на страницу оплаты EasyDonate
+            window.location.href = data.response.url;
+        } else {
+            errorEl.textContent = "Ошибка: " + (data.response || "Не удалось создать платеж");
+            btn.disabled = false;
+            btn.textContent = "Перейти к оплате";
+        }
+    } catch (err) {
+        errorEl.textContent = "Ошибка сети. Попробуйте еще раз.";
+        btn.disabled = false;
+        btn.textContent = "Перейти к оплате";
+    }
+}
+</script>
 </html>
