@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastTime — Гриферский сервер Minecraft</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0e0e12; color: #ffffff; line-height: 1.6; }
+        header { background: linear-gradient(180deg, #1a1512 0%, #0e0e12 100%); padding: 60px 20px; text-align: center; border-bottom: 1px solid #262630; }
+        .logo { font-size: 48px; font-weight: 900; letter-spacing: 2px; color: #ff8c00; text-transform: uppercase; text-shadow: 0 0 20px rgba(255, 140, 0, 0.4); }
+        .subtitle { font-size: 18px; color: #a0a0b0; margin: 10px 0 30px; }
+        .ip-box { display: inline-flex; align-items: center; background: #181820; border: 2px solid #ff8c00; border-radius: 12px; padding: 12px 24px; cursor: pointer; transition: 0.2s; }
+        .ip-box:hover { background: #221c18; transform: translateY(-2px); }
+        .ip-text { font-size: 20px; font-weight: bold; color: #fff; margin-right: 15px; }
+        .copy-btn { background: #ff8c00; color: #000; font-weight: bold; padding: 6px 14px; border-radius: 8px; font-size: 14px; }
+        .version { margin-top: 12px; font-size: 14px; color: #707080; }
+        .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+        h2 { text-align: center; font-size: 32px; margin-bottom: 30px; color: #ff8c00; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .card { background: #16161d; border: 1px solid #262630; border-radius: 14px; padding: 20px; text-align: center; transition: 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
+        .card:hover { border-color: #ff8c00; transform: translateY(-4px); }
+        .rank-title { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+        .rank-desc { font-size: 14px; color: #b0b0c0; margin-bottom: 20px; text-align: left; }
+        .rank-desc li { margin-bottom: 6px; list-style: none; }
+        .rank-desc li::before { content: "▪ "; color: #ff8c00; }
+        .price { font-size: 20px; font-weight: bold; color: #4ade80; margin-bottom: 12px; }
+        .buy-btn { display: block; background: #ff8c00; color: #000; text-decoration: none; font-weight: bold; padding: 10px; border-radius: 8px; transition: 0.2s; }
+        .buy-btn:hover { background: #ffa733; }
+        .socials { text-align: center; margin: 50px 0; }
+        .social-link { display: inline-block; margin: 0 10px; padding: 12px 24px; background: #181820; color: #fff; text-decoration: none; border-radius: 10px; border: 1px solid #2e2e3a; font-weight: bold; }
+        .social-link:hover { border-color: #ff8c00; color: #ff8c00; }
+        footer { text-align: center; padding: 20px; color: #505060; font-size: 14px; border-top: 1px solid #1c1c24; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">FASTTIME</div>
+    <div class="subtitle">Уникальный гриферский сервер с авто-шахтами, кланами и кейсами</div>
+    <div class="ip-box" onclick="copyIP()">
+        <span class="ip-text" id="server-ip">play.fasttime.ru</span>
+        <span class="copy-btn" id="copy-label">Скопировать IP</span>
+    </div>
+    <div class="version">Версия игры: Java 1.16.5 — 1.21.4</div>
+</header>
+
+<div class="container">
+    <h2>Привилегии сервера</h2>
+    <div class="grid">
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #e2e8f0;">ФЛАЙ</div>
+                <ul class="rank-desc">
+                    <li>Доступ к полету /fly</li>
+                    <li>Префикс [Флай] в чате</li>
+                    <li>До 2 точек дома</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">29 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #facc15;">ВИП</div>
+                <ul class="rank-desc">
+                    <li>Все права [Флай]</li>
+                    <li>Команды /hat и /feed</li>
+                    <li>До 5 слотов на /ah</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">49 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #38bdf8;">ПРЕМИУМ</div>
+                <ul class="rank-desc">
+                    <li>Все права [Вип]</li>
+                    <li>Верстак /wb и эндер /ec</li>
+                    <li>До 3 точек дома</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">89 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #60a5fa;">МОДЕР</div>
+                <ul class="rank-desc">
+                    <li>Все права [Премиум]</li>
+                    <li>Лечение /heal и /clear</li>
+                    <li>Приоритетный вход</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">139 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #f87171;">АДМИН</div>
+                <ul class="rank-desc">
+                    <li>Все права [Модер]</li>
+                    <li>Починка вещей /repair</li>
+                    <li>Расширенный аукцион</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">199 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #ef4444;">ОПЕРАТОР</div>
+                <ul class="rank-desc">
+                    <li>Все права [Админ]</li>
+                    <li>Починка всего /repair all</li>
+                    <li>Цветной текст в чате</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">279 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #c084fc;">ВЛАСТЕЛИН</div>
+                <ul class="rank-desc">
+                    <li>Все права [Оператор]</li>
+                    <li>Смена погоды и времени</li>
+                    <li>До 5 точек дома</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">369 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #2dd4bf;">ТИТАН</div>
+                <ul class="rank-desc">
+                    <li>Все права [Властелин]</li>
+                    <li>Невидимость /vanish</li>
+                    <li>До 15 слотов на /ah</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">499 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div>
+                <div class="rank-title" style="color: #4ade80;">ПРИОРИТЕТ</div>
+                <ul class="rank-desc">
+                    <li>Все права [Титан]</li>
+                    <li>Режим бессмертия /god</li>
+                    <li>Выделение в табе</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">699 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+
+        <div class="card" style="border-color: #ff8c00; box-shadow: 0 0 15px rgba(255,140,0,0.2);">
+            <div>
+                <div class="rank-title" style="color: #ff8c00;">★ АТЛАС ★</div>
+                <ul class="rank-desc">
+                    <li>Максимальные права сервера</li>
+                    <li>Уникальный префикс АТЛАС</li>
+                    <li>Безлимит домов и слотов</li>
+                </ul>
+            </div>
+            <div>
+                <div class="price">999 ₽</div>
+                <a href="https://t.me" target="_blank" class="buy-btn">Купить</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="socials">
+        <a href="https://t.me" target="_blank" class="social-link">Наш Telegram</a>
+        <a href="https://vk.com" target="_blank" class="social-link">Группа ВКонтакте</a>
+    </div>
+</div>
+
+<footer>
+    © 2026 FastTime Server. Мы не связаны с Mojang AB.
+</footer>
+
+<script>
+    function copyIP() {
+        const ip = document.getElementById('server-ip').innerText;
+        navigator.clipboard.writeText(ip);
+        const label = document.getElementById('copy-label');
+        label.innerText = 'Скопировано!';
+        setTimeout(() => { label.innerText = 'Скопировать IP'; }, 2000);
+    }
+</script>
+
+</body>
+</html>
