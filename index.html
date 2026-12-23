@@ -1,419 +1,88 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FastTime — Официальный магазин</title>
-    <style>
-        :root {
-            --bg: #09090b;
-            --card: #121216;
-            --border: #23232b;
-            --accent: #ff8c00;
-            --accent2: #ff3d00;
-            --text: #f4f4f6;
-            --muted: #9ca3af;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            background: radial-gradient(circle at top, #1f140a 0%, var(--bg) 55%);
-            color: var(--text);
-            min-height: 100vh;
-            padding: 30px 16px 60px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
-        .header h1 {
-            font-size: 46px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            background: linear-gradient(135deg, #ffb703, #fb8500, #ff3d00);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 35px rgba(255, 140, 0, 0.35);
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            color: var(--muted);
-            font-size: 15px;
-            margin-bottom: 14px;
-        }
-        .ip-btn {
-            background: rgba(255, 140, 0, 0.12);
-            border: 1px solid rgba(255, 140, 0, 0.4);
-            color: #ffb703;
-            padding: 9px 20px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 14px;
-            cursor: pointer;
-            transition: 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .ip-btn:hover {
-            background: rgba(255, 140, 0, 0.22);
-            transform: scale(1.03);
-        }
-        .nick-panel {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 20px;
-            width: 100%;
-            max-width: 440px;
-            margin-bottom: 28px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-        }
-        .nick-panel label {
-            display: block;
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--muted);
-            margin-bottom: 8px;
-            font-weight: 700;
-        }
-        .nick-panel input {
-            width: 100%;
-            padding: 13px 16px;
-            border-radius: 11px;
-            border: 1px solid #2e2e38;
-            background: #19191f;
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            outline: none;
-            transition: 0.2s;
-        }
-        .nick-panel input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.2);
-        }
-        .tabs {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-        .tab {
-            background: var(--card);
-            color: var(--muted);
-            border: 1px solid var(--border);
-            padding: 11px 24px;
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-        .tab:hover {
-            color: #fff;
-            border-color: #3f3f4e;
-        }
-        .tab.active {
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: #000;
-            border-color: transparent;
-            box-shadow: 0 4px 18px rgba(255, 100, 0, 0.35);
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-            gap: 20px;
-            width: 100%;
-            max-width: 1020px;
-        }
-        .card {
-            background: linear-gradient(180deg, #16161c 0%, #101014 100%);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 22px 18px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
-        }
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent);
-            box-shadow: 0 12px 28px rgba(255, 140, 0, 0.15);
-        }
-        .card.top {
-            border-color: rgba(255, 140, 0, 0.55);
-            background: linear-gradient(180deg, #22170e 0%, #121216 100%);
-        }
-        .badge {
-            position: absolute;
-            top: -10px;
-            right: 14px;
-            background: linear-gradient(135deg, #ffb703, #ff3d00);
-            color: #000;
-            font-size: 11px;
-            font-weight: 900;
-            padding: 3px 10px;
-            border-radius: 999px;
-            text-transform: uppercase;
-        }
-        .icon {
-            font-size: 32px;
-            margin-bottom: 10px;
-        }
-        .card h3 {
-            font-size: 21px;
-            font-weight: 800;
-            color: #fff;
-            margin-bottom: 6px;
-        }
-        .card p {
-            color: var(--muted);
-            font-size: 13.5px;
-            line-height: 1.4;
-            margin-bottom: 18px;
-        }
-        .price {
-            font-size: 24px;
-            font-weight: 900;
-            color: #ffb703;
-            margin-bottom: 14px;
-        }
-        .buy {
-            background: linear-gradient(135deg, var(--accent), var(--accent2));
-            color: #000;
-            border: none;
-            padding: 12px;
-            border-radius: 11px;
-            font-size: 15px;
-            font-weight: 800;
-            cursor: pointer;
-            width: 100%;
-            transition: 0.2s;
-        }
-        .buy:hover {
-            filter: brightness(1.1);
-            transform: scale(1.02);
-        }
-        .buy:disabled {
-            background: #2a2a33;
-            color: #777;
-            cursor: wait;
-            transform: none;
-        }
-        .hidden { display: none; }
-        .soon {
-            background: var(--card);
-            border: 1px dashed #333340;
-            border-radius: 16px;
-            padding: 40px 20px;
-            text-align: center;
-            color: var(--muted);
-            max-width: 480px;
-            width: 100%;
-            font-size: 16px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastTime — Магазин</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at top,#221409 0%,#09090b 60%);color:#f4f4f6;min-height:100vh;padding:30px 16px 60px;display:flex;flex-direction:column;align-items:center}
+.header{text-align:center;margin-bottom:26px}
+.header h1{font-size:44px;font-weight:900;background:linear-gradient(135deg,#ffb703,#fb8500,#ff3d00);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.sub{color:#9ca3af;font-size:15px;margin-bottom:14px}
+.ip{background:rgba(255,140,0,.12);border:1px solid rgba(255,140,0,.45);color:#ffb703;padding:9px 20px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+.ip:hover{background:rgba(255,140,0,.25);transform:scale(1.03)}
+.nick{background:#121216;border:1px solid #23232b;border-radius:16px;padding:18px;width:100%;max-width:420px;margin-bottom:26px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.nick label{display:block;font-size:12px;text-transform:uppercase;color:#9ca3af;margin-bottom:8px;font-weight:700}
+.nick input{width:100%;padding:12px 15px;border-radius:10px;border:1px solid #2e2e38;background:#19191f;color:#fff;font-size:16px;font-weight:600;outline:none}
+.nick input:focus{border-color:#ff8c00}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:28px}
+.tab{background:#121216;color:#9ca3af;border:1px solid #23232b;padding:10px 22px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;transition:.2s}
+.tab.active{background:linear-gradient(135deg,#ff8c00,#ff3d00);color:#000;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;width:100%;max-width:1000px}
+.card{background:linear-gradient(180deg,#16161c,#101014);border:1px solid #23232b;border-radius:16px;padding:20px 16px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#ff8c00;box-shadow:0 10px 25px rgba(255,140,0,.15)}
+.card.top{border-color:rgba(255,140,0,.6);background:linear-gradient(180deg,#24170d,#121216)}
+.badge{position:absolute;top:-10px;right:14px;background:linear-gradient(135deg,#ffb703,#ff3d00);color:#000;font-size:11px;font-weight:900;padding:3px 10px;border-radius:99px}
+.ico{font-size:30px;margin-bottom:8px}
+.card h3{font-size:20px;font-weight:800;margin-bottom:6px}
+.card p{color:#9ca3af;font-size:13px;margin-bottom:16px}
+.price{font-size:23px;font-weight:900;color:#ffb703;margin-bottom:12px}
+.buy{background:linear-gradient(135deg,#ff8c00,#ff3d00);color:#000;border:none;padding:11px;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;width:100%;transition:.2s}
+.buy:hover{filter:brightness(1.1)}
+.buy:disabled{background:#2a2a33;color:#777;cursor:wait}
+.hidden{display:none!important}
+.soon{background:#121216;border:1px dashed #333340;border-radius:16px;padding:36px 20px;text-align:center;color:#9ca3af;max-width:460px;width:100%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(5px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+.mbox{background:#16161c;border:1px solid #2e2e38;border-radius:18px;width:100%;max-width:460px;height:620px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+.mhead{padding:14px 18px;background:#1c1c24;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2a2a34;font-weight:800;color:#ffb703}
+.mclose{background:#2a2a35;border:none;color:#fff;width:30px;height:30px;border-radius:8px;cursor:pointer;font-weight:700}
+</style>
 </head>
 <body>
-
-    <div class="header">
-        <h1>FASTTIME</h1>
-        <div class="subtitle">Моментальная автовыдача привилегий на сервере</div>
-        <button class="ip-btn" onclick="copyIP()" id="ipBtn">⚡ IP: play.fasttime.ru — Скопировать</button>
-    </div>
-
-    <div class="nick-panel">
-        <label for="nick">Шаг 1. Введите ваш игровой ник</label>
-        <input type="text" id="nick" placeholder="Например: FArtUniK" autocomplete="off">
-    </div>
-
-    <div class="tabs">
-        <button class="tab active" onclick="switchTab('ranks', this)">👑 Привилегии</button>
-        <button class="tab" onclick="switchTab('cases', this)">🎁 Кейсы</button>
-        <button class="tab" onclick="switchTab('coins', this)">🪙 Донат-монеты</button>
-    </div>
-
-    <div id="ranks" class="grid">
-        <div class="card">
-            <div>
-                <div class="icon">🕊️</div>
-                <h3>Флай</h3>
-                <p>Свободный полёт на сервере и базовые возможности</p>
-            </div>
-            <div>
-                <div class="price">29 ₽</div>
-                <button class="buy" onclick="pay(1136132, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">⭐</div>
-                <h3>Вип</h3>
-                <p>Улучшенный набор ресурсов и полезные команды</p>
-            </div>
-            <div>
-                <div class="price">39 ₽</div>
-                <button class="buy" onclick="pay(1136133, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">💎</div>
-                <h3>Премиум</h3>
-                <p>Расширенные права, крутой кит и бонусы</p>
-            </div>
-            <div>
-                <div class="price">69 ₽</div>
-                <button class="buy" onclick="pay(1136134, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">🛡️</div>
-                <h3>Модер</h3>
-                <p>Доступ к модераторским функциям и командам</p>
-            </div>
-            <div>
-                <div class="price">99 ₽</div>
-                <button class="buy" onclick="pay(1136135, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">⚔️</div>
-                <h3>Админ</h3>
-                <p>Продвинутые команды управления и привилегии</p>
-            </div>
-            <div>
-                <div class="price">149 ₽</div>
-                <button class="buy" onclick="pay(1136136, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">🔮</div>
-                <h3>Оператор</h3>
-                <p>Высокий уровень доступа и редкие возможности</p>
-            </div>
-            <div>
-                <div class="price">299 ₽</div>
-                <button class="buy" onclick="pay(1136138, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">🔥</div>
-                <h3>Властелин</h3>
-                <p>Мощные наборы, уникальные права и префикс</p>
-            </div>
-            <div>
-                <div class="price">349 ₽</div>
-                <button class="buy" onclick="pay(1136139, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">⚡</div>
-                <h3>Титан</h3>
-                <p>Элитная привилегия с топовыми бонусами</p>
-            </div>
-            <div>
-                <div class="price">599 ₽</div>
-                <button class="buy" onclick="pay(1136140, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card">
-            <div>
-                <div class="icon">🚀</div>
-                <h3>Приоритет</h3>
-                <p>Вход на сервер без очереди и эксклюзивные права</p>
-            </div>
-            <div>
-                <div class="price">799 ₽</div>
-                <button class="buy" onclick="pay(1136141, this)">Купить</button>
-            </div>
-        </div>
-        <div class="card top">
-            <div class="badge">Топ выбор</div>
-            <div>
-                <div class="icon">👑</div>
-                <h3>Атлас</h3>
-                <p>Максимальная привилегия FastTime со всеми бонусами</p>
-            </div>
-            <div>
-                <div class="price">999 ₽</div>
-                <button class="buy" onclick="pay(1136142, this)">Купить</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="cases" class="soon hidden">
-        🎁 Кейсы скоро появятся в продаже!
-    </div>
-
-    <div id="coins" class="soon hidden">
-        🪙 Донат-монеты скоро появятся в продаже!
-    </div>
-
-    <script>
-        const KEY = 'f9fc929a6b13cf54715a66075fdec6c5';
-        const SRV = 144025;
-
-        function copyIP() {
-            navigator.clipboard.writeText('play.fasttime.ru');
-            const btn = document.getElementById('ipBtn');
-            btn.innerText = '✅ IP скопирован!';
-            setTimeout(() => { btn.innerText = '⚡ IP: play.fasttime.ru — Скопировать'; }, 2000);
-        }
-
-        function switchTab(id, el) {
-            ['ranks', 'cases', 'coins'].forEach(t => document.getElementById(t).classList.add('hidden'));
-            document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-            document.getElementById(id).classList.remove('hidden');
-            el.classList.add('active');
-        }
-
-        async function pay(id, btn) {
-            const nick = document.getElementById('nick').value.trim();
-            if (!nick) {
-                alert('Сначала введите ваш игровой ник!');
-                document.getElementById('nick').focus();
-                return;
-            }
-
-            const old = btn.innerText;
-            btn.disabled = true;
-            btn.innerText = 'Переход...';
-
-            const p = 'https:' + '//';
-            const d = ['easydonate', 'ru'].join('.');
-            const sub = ['fasttime', d].join('.');
-            const items = JSON.stringify({ [id]: 1 });
-            const q = p + d + '/api/v3/shop/payment/create?customer=' + encodeURIComponent(nick) + '&server_id=' + SRV + '&products=' + encodeURIComponent(items);
-
-            try {
-                const r = await fetch(q, { headers: { 'Shop-Key': KEY } });
-                const j = await r.json();
-                if (j.success && j.response && j.response.url) {
-                    window.location.href = j.response.url;
-                } else {
-                    alert('Ошибка: ' + (j.response || 'проверьте настройки кассы'));
-                    btn.disabled = false;
-                    btn.innerText = old;
-                }
-            } catch (e) {
-                window.location.href = p + sub;
-            }
-        }
-    </script>
+<div class="header">
+<h1>FASTTIME</h1>
+<div class="sub">Моментальная автовыдача доната на сервере</div>
+<button class="ip" onclick="copyIP()" id="ipBtn">⚡ IP: play.fasttime.ru — Скопировать</button>
+</div>
+<div class="nick">
+<label for="nick">Шаг 1. Введите ваш игровой ник</label>
+<input type="text" id="nick" placeholder="Например: FArtUniK">
+</div>
+<div class="tabs">
+<button class="tab active" onclick="tab('ranks',this)">👑 Привилегии</button>
+<button class="tab" onclick="tab('cases',this)">🎁 Кейсы</button>
+<button class="tab" onclick="tab('coins',this)">🪙 Донат-монеты</button>
+</div>
+<div id="ranks" class="grid"></div>
+<div id="cases" class="soon hidden">🎁 Кейсы скоро появятся в продаже!</div>
+<div id="coins" class="soon hidden">🪙 Донат-монеты скоро появятся в продаже!</div>
+<div id="payModal" class="modal hidden">
+<div class="mbox">
+<div class="mhead"><span>💳 Оплата покупки</span><button class="mclose" onclick="closePay()">✕</button></div>
+<iframe id="payFrame" src="" style="width:100%;height:100%;border:none;background:#fff"></iframe>
+</div>
+</div>
+<script>
+const KEY='f9fc929a6b13cf54715a66075fdec6c5',SRV=144025;
+const RANKS=[
+{id:1136132,n:'Флай',i:'🕊️',p:29,d:'Полёт на сервере и базовые бонусы'},
+{id:1136133,n:'Вип',i:'⭐',p:39,d:'Улучшенный набор и полезные команды'},
+{id:1136134,n:'Премиум',i:'💎',p:69,d:'Расширенные права и крутой кит'},
+{id:1136135,n:'Модер',i:'🛡️',p:99,d:'Доступ к модераторским функциям'},
+{id:1136136,n:'Админ',i:'⚔️',p:149,d:'Продвинутые команды управления'},
+{id:1136138,n:'Оператор',i:'🔮',p:299,d:'Высокий уровень доступа на сервере'},
+{id:1136139,n:'Властелин',i:'🔥',p:349,d:'Мощные наборы и уникальный префикс'},
+{id:1136140,n:'Титан',i:'⚡',p:599,d:'Элитная привилегия с топовыми бонусами'},
+{id:1136141,n:'Приоритет',i:'🚀',p:799,d:'Вход без очереди и редкие права'},
+{id:1136142,n:'Атлас',i:'👑',p:999,d:'Максимальная привилегия FastTime',top:1}
+];
+document.getElementById('ranks').innerHTML=RANKS.map(r=>`<div class="card ${r.top?'top':''}">${r.top?'<div class="badge">Топ выбор</div>':''}<div><div class="ico">${r.i}</div><h3>${r.n}</h3><p>${r.d}</p></div><div><div class="price">${r.p} ₽</div><button class="buy" onclick="pay(${r.id},this)">Купить</button></div></div>`).join('');
+function copyIP(){navigator.clipboard.writeText('play.fasttime.ru');const b=document.getElementById('ipBtn');b.innerText='✅ IP скопирован!';setTimeout(()=>b.innerText='⚡ IP: play.fasttime.ru — Скопировать',2000)}
+function tab(id,el){['ranks','cases','coins'].forEach(t=>document.getElementById(t).classList.add('hidden'));document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));document.getElementById(id).classList.remove('hidden');el.classList.add('active')}
+function openPay(u){document.getElementById('payFrame').src=u;document.getElementById('payModal').classList.remove('hidden')}
+function closePay(){document.getElementById('payModal').classList.add('hidden');document.getElementById('payFrame').src=''}
+async function pay(id,btn){const nick=document.getElementById('nick').value.trim();if(!nick){alert('Сначала введите ваш игровой ник!');document.getElementById('nick').focus();return}const old=btn.innerText;btn.disabled=true;btn.innerText='Открываем...';const p='https:'+'//',d=['easydonate','ru'].join('.'),items=JSON.stringify({[id]:1});try{const r=await fetch(p+d+'/api/v3/shop/payment/create?customer='+encodeURIComponent(nick)+'&server_id='+SRV+'&products='+encodeURIComponent(items),{headers:{'Shop-Key':KEY}});const j=await r.json();if(j.success&&j.response&&j.response.url)openPay(j.response.url);else alert('Ошибка: '+(j.response||'проверьте кассу'))}catch(e){openPay(p+['fasttime',d].join('.'))}finally{btn.disabled=false;btn.innerText=old}}
+</script>
 </body>
 </html>
