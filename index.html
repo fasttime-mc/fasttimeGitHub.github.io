@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Магазин сервера</title>
+    <title>FastTime — Донат-магазин</title>
     <style>
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
+            background-color: #0e0e10;
             color: #ffffff;
             margin: 0;
             padding: 20px;
@@ -19,221 +19,247 @@
             text-align: center;
             margin-bottom: 25px;
         }
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 36px;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .ip-badge {
+            background: #1c1c21;
+            border: 1px solid #333;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            display: inline-block;
+            font-weight: bold;
+            color: #ff9800;
+            transition: 0.2s;
+        }
+        .ip-badge:hover {
+            background: #27272e;
+        }
         .nick-box {
-            background: #1e1e1e;
+            background: #18181c;
             padding: 20px;
-            border-radius: 12px;
+            border-radius: 14px;
             margin-bottom: 25px;
             width: 100%;
-            max-width: 400px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            max-width: 420px;
+            border: 1px solid #2a2a30;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+        }
+        .nick-box label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #ccc;
         }
         .nick-box input {
             width: 100%;
-            padding: 12px;
-            border-radius: 8px;
-            border: 1px solid #333;
-            background: #2a2a2a;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #383842;
+            background: #222228;
             color: #fff;
             font-size: 16px;
             box-sizing: border-box;
+            outline: none;
+        }
+        .nick-box input:focus {
+            border-color: #ff9800;
         }
         .tabs {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 10px;
             margin-bottom: 25px;
         }
         .tab-btn {
-            background: #252525;
+            background: #1c1c21;
             color: #fff;
-            border: none;
+            border: 1px solid #2e2e36;
             padding: 10px 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
+            transition: 0.2s;
         }
         .tab-btn.active {
-            background: #ff9800;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
             color: #000;
+            border-color: transparent;
         }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 20px;
             width: 100%;
-            max-width: 900px;
+            max-width: 960px;
         }
         .card {
-            background: #1e1e1e;
-            border-radius: 12px;
+            background: #18181c;
+            border-radius: 14px;
             padding: 20px;
             text-align: center;
-            border: 1px solid #2c2c2c;
+            border: 1px solid #2a2a30;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #ff9800;
         }
         .card h3 {
-            margin-top: 0;
+            margin: 0 0 10px 0;
             color: #ff9800;
+            font-size: 20px;
+        }
+        .card p {
+            color: #aaa;
+            font-size: 14px;
+            margin: 0 0 15px 0;
+            white-space: pre-line;
         }
         .price {
-            font-size: 20px;
+            font-size: 22px;
             font-weight: bold;
-            margin: 15px 0;
+            margin: 10px 0 15px 0;
         }
         .buy-btn {
-            background: #4caf50;
-            color: white;
+            background: linear-gradient(90deg, #ff9800, #ff5722);
+            color: #000;
             border: none;
             padding: 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             font-size: 16px;
             font-weight: bold;
             transition: 0.2s;
         }
         .buy-btn:hover {
-            background: #45a049;
+            opacity: 0.9;
         }
-        .hidden { display: none; }
+        .status {
+            color: #aaa;
+            font-size: 16px;
+            text-align: center;
+            margin-top: 20px;
+        }
     </style>
 </head>
 <body>
 
     <div class="header">
-        <h1>Донат-магазин сервера</h1>
-        <p>IP: play.yourserver.ru</p>
+        <h1>FastTime</h1>
+        <div class="ip-badge" onclick="copyIP()" title="Нажми, чтобы скопировать IP">IP: play.fasttime.ru (нажми, чтобы скопировать)</div>
     </div>
 
     <div class="nick-box">
-        <label for="nickname">Ваш игровой ник:</label><br><br>
+        <label for="nickname">Ваш игровой ник на сервере:</label>
         <input type="text" id="nickname" placeholder="Например: FArtUniK">
     </div>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="showTab('ranks')">Привилегии</button>
-        <button class="tab-btn" onclick="showTab('cases')">Кейсы</button>
-        <button class="tab-btn" onclick="showTab('coins')">Донат-монеты</button>
+    <div class="tabs" id="tabs">
+        <button class="tab-btn active" onclick="filterProducts('all', this)">Все товары</button>
+        <button class="tab-btn" onclick="filterProducts('ranks', this)">Привилегии</button>
+        <button class="tab-btn" onclick="filterProducts('cases', this)">Кейсы</button>
+        <button class="tab-btn" onclick="filterProducts('coins', this)">Донат-монеты</button>
     </div>
 
-    <!-- ПРИВИЛЕГИИ -->
-    <div id="ranks" class="grid">
-        <div class="card">
-            <h3>Вип</h3>
-            <p>Базовые возможности</p>
-            <div class="price">49 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111111)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Флай</h3>
-            <p>Полёт на сервере</p>
-            <div class="price">99 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111112)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Приоритет</h3>
-            <p>Вход без очереди и бонусы</p>
-            <div class="price">149 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111113)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Премиум</h3>
-            <p>Расширенные команды</p>
-            <div class="price">249 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111114)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Титан</h3>
-            <p>Крутые наборы и права</p>
-            <div class="price">399 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111115)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Властелин</h3>
-            <p>Почти максимум возможностей</p>
-            <div class="price">599 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111116)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Атлас</h3>
-            <p>Максимальная привилегия</p>
-            <div class="price">899 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(111117)">Купить</button>
-        </div>
-    </div>
-
-    <!-- КЕЙСЫ -->
-    <div id="cases" class="grid hidden">
-        <div class="card">
-            <h3>Донат-кейс</h3>
-            <p>Шанс выбить топ привилегию</p>
-            <div class="price">79 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(222221)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Кейс с монетами</h3>
-            <p>Выпадают донат-монеты</p>
-            <div class="price">49 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(222222)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Кейс с титулами</h3>
-            <p>Уникальные префиксы в чат</p>
-            <div class="price">39 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(222223)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>ПВП-кейс</h3>
-            <p>Топовая броня и оружие</p>
-            <div class="price">59 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(222224)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>Кейс с ресурсами</h3>
-            <p>Редкие ресурсы для развития</p>
-            <div class="price">29 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(222225)">Купить</button>
-        </div>
-    </div>
-
-    <!-- ДОНАТ-МОНЕТЫ -->
-    <div id="coins" class="grid hidden">
-        <div class="card">
-            <h3>100 монет</h3>
-            <p>Валюта для /shop и кейсов</p>
-            <div class="price">50 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(333331)">Купить</button>
-        </div>
-        <div class="card">
-            <h3>500 монет</h3>
-            <p>Выгодный набор монет</p>
-            <div class="price">200 ₽</div>
-            <button class="buy-btn" onclick="buyProduct(333332)">Купить</button>
-        </div>
-    </div>
+    <div id="products-grid" class="grid"></div>
+    <div id="status" class="status">Загрузка товаров из EasyDonate...</div>
 
     <script>
-        // ВСТАВЬ СЮДА СВОИ ДАННЫЕ ИЗ EASYDONATE
-        const SHOP_KEY = 'ВСТАВЬ_СЮДА_КЛЮЧ_МАГАЗИНА';
-        const SERVER_ID = 12345; // Вставь ID твоего сервера из EasyDonate
+        const SHOP_KEY = 'f9fc929a6b13cf54715a66075fdec6c5';
+        const SERVER_ID = 144025;
+        let allProducts = [];
 
-        function showTab(tabId) {
-            document.querySelectorAll('.grid').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId).classList.remove('hidden');
-            event.target.classList.add('active');
+        function copyIP() {
+            navigator.clipboard.writeText('play.fasttime.ru');
+            alert('IP сервера скопирован!');
+        }
+
+        async function loadProducts() {
+            const statusEl = document.getElementById('status');
+            try {
+                const res = await fetch('https://easydonate.ru', {
+                    headers: { 'Shop-Key': SHOP_KEY }
+                });
+                const data = await res.json();
+
+                if (data.success && Array.isArray(data.response)) {
+                    // Оставляем товары, привязанные к нашему серверу
+                    allProducts = data.response.filter(p => 
+                        !p.servers || p.servers.length === 0 || p.servers.some(s => s.id == SERVER_ID)
+                    );
+                    
+                    if (allProducts.length === 0) {
+                        statusEl.innerText = 'Пока нет созданных товаров для этого сервера в EasyDonate.';
+                    } else {
+                        statusEl.style.display = 'none';
+                        renderProducts(allProducts);
+                    }
+                } else {
+                    statusEl.innerText = 'Не удалось загрузить товары. Проверьте настройки магазина.';
+                }
+            } catch (e) {
+                statusEl.innerText = 'Ошибка соединения с EasyDonate.';
+            }
+        }
+
+        function getCategory(name) {
+            const lower = name.toLowerCase();
+            if (lower.includes('кейс') || lower.includes('case')) return 'cases';
+            if (lower.includes('монет') || lower.includes('coin') || lower.includes('рубл')) return 'coins';
+            return 'ranks';
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            list.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>${item.description || 'Мгновенная выдача после оплаты'}</p>
+                    </div>
+                    <div>
+                        <div class="price">${item.price} ₽</div>
+                        <button class="buy-btn" onclick="buyProduct(${item.id})">Купить</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts(category, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(allProducts);
+            } else {
+                renderProducts(allProducts.filter(p => getCategory(p.name) === category));
+            }
         }
 
         async function buyProduct(productId) {
             const nick = document.getElementById('nickname').value.trim();
             if (!nick) {
                 alert('Сначала введите ваш игровой ник!');
+                document.getElementById('nickname').focus();
                 return;
             }
 
-            // Формируем запрос к API EasyDonate для создания платежа
             const products = JSON.stringify({ [productId]: 1 });
             const url = `https://easydonate.ru{encodeURIComponent(nick)}&server_id=${SERVER_ID}&products=${encodeURIComponent(products)}`;
 
@@ -246,13 +272,14 @@
                 if (data.success && data.response && data.response.url) {
                     window.location.href = data.response.url;
                 } else {
-                    alert('Ошибка создания платежа: ' + (data.response || 'проверьте настройки магазина'));
+                    alert('Ошибка создания платежа: ' + (data.response || 'проверьте настройки кассы в EasyDonate'));
                 }
             } catch (e) {
                 alert('Не удалось связаться с EasyDonate. Попробуйте позже.');
             }
         }
+
+        loadProducts();
     </script>
 </body>
 </html>
-
