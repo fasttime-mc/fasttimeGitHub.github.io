@@ -21,7 +21,7 @@
         }
         .header h1 {
             margin: 0 0 8px 0;
-            font-size: 36px;
+            font-size: 38px;
             background: linear-gradient(90deg, #ff9800, #ff5722);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -29,7 +29,7 @@
         .ip-badge {
             background: #1c1c21;
             border: 1px solid #333;
-            padding: 8px 16px;
+            padding: 8px 18px;
             border-radius: 20px;
             cursor: pointer;
             display: inline-block;
@@ -81,7 +81,7 @@
             background: #1c1c21;
             color: #fff;
             border: 1px solid #2e2e36;
-            padding: 10px 20px;
+            padding: 10px 22px;
             border-radius: 10px;
             cursor: pointer;
             font-size: 15px;
@@ -95,7 +95,7 @@
         }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 20px;
             width: 100%;
             max-width: 960px;
@@ -118,13 +118,12 @@
         .card h3 {
             margin: 0 0 10px 0;
             color: #ff9800;
-            font-size: 20px;
+            font-size: 21px;
         }
         .card p {
             color: #aaa;
             font-size: 14px;
             margin: 0 0 15px 0;
-            white-space: pre-line;
         }
         .price {
             font-size: 22px;
@@ -141,15 +140,28 @@
             font-size: 16px;
             font-weight: bold;
             transition: 0.2s;
+            width: 100%;
         }
         .buy-btn:hover {
             opacity: 0.9;
         }
-        .status {
-            color: #aaa;
-            font-size: 16px;
+        .buy-btn:disabled {
+            background: #333;
+            color: #888;
+            cursor: wait;
+        }
+        .hidden {
+            display: none;
+        }
+        .empty-note {
             text-align: center;
-            margin-top: 20px;
+            color: #aaa;
+            padding: 30px;
+            background: #18181c;
+            border-radius: 14px;
+            border: 1px solid #2a2a30;
+            max-width: 500px;
+            width: 100%;
         }
     </style>
 </head>
@@ -165,93 +177,149 @@
         <input type="text" id="nickname" placeholder="Например: FArtUniK">
     </div>
 
-    <div class="tabs" id="tabs">
-        <button class="tab-btn active" onclick="filterProducts('all', this)">Все товары</button>
-        <button class="tab-btn" onclick="filterProducts('ranks', this)">Привилегии</button>
-        <button class="tab-btn" onclick="filterProducts('cases', this)">Кейсы</button>
-        <button class="tab-btn" onclick="filterProducts('coins', this)">Донат-монеты</button>
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('ranks', this)">Привилегии</button>
+        <button class="tab-btn" onclick="showTab('cases', this)">Кейсы</button>
+        <button class="tab-btn" onclick="showTab('coins', this)">Донат-монеты</button>
     </div>
 
-    <div id="products-grid" class="grid"></div>
-    <div id="status" class="status">Загрузка товаров из EasyDonate...</div>
+    <!-- ПРИВИЛЕГИИ (все 10 шт. с точными ID и ценами) -->
+    <div id="ranks" class="grid">
+        <div class="card">
+            <div>
+                <h3>Флай</h3>
+                <p>Полёт на сервере и базовые бонусы</p>
+            </div>
+            <div>
+                <div class="price">29 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136132, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Вип</h3>
+                <p>Улучшенные возможности и набор</p>
+            </div>
+            <div>
+                <div class="price">39 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136133, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Премиум</h3>
+                <p>Расширенные команды и кит</p>
+            </div>
+            <div>
+                <div class="price">69 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136134, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Модер</h3>
+                <p>Доступ к модераторским функциям</p>
+            </div>
+            <div>
+                <div class="price">99 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136135, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Админ</h3>
+                <p>Продвинутые команды управления</p>
+            </div>
+            <div>
+                <div class="price">149 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136136, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Оператор</h3>
+                <p>Высокий уровень доступа на сервере</p>
+            </div>
+            <div>
+                <div class="price">299 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136138, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Властелин</h3>
+                <p>Мощные наборы и особые права</p>
+            </div>
+            <div>
+                <div class="price">349 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136139, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Титан</h3>
+                <p>Элитная привилегия сервера</p>
+            </div>
+            <div>
+                <div class="price">599 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136140, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Приоритет</h3>
+                <p>Вход без очереди и редкие бонусы</p>
+            </div>
+            <div>
+                <div class="price">799 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136141, this)">Купить</button>
+            </div>
+        </div>
+        <div class="card">
+            <div>
+                <h3>Атлас</h3>
+                <p>Максимальная привилегия FastTime</p>
+            </div>
+            <div>
+                <div class="price">999 ₽</div>
+                <button class="buy-btn" onclick="buyProduct(1136142, this)">Купить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- КЕЙСЫ -->
+    <div id="cases" class="empty-note hidden">
+        Кейсы скоро появятся в продаже!
+    </div>
+
+    <!-- ДОНАТ-МОНЕТЫ -->
+    <div id="coins" class="empty-note hidden">
+        Донат-монеты скоро появятся в продаже!
+    </div>
 
     <script>
         const SHOP_KEY = 'f9fc929a6b13cf54715a66075fdec6c5';
         const SERVER_ID = 144025;
-        let allProducts = [];
 
         function copyIP() {
             navigator.clipboard.writeText('play.fasttime.ru');
             alert('IP сервера скопирован!');
         }
 
-        async function loadProducts() {
-            const statusEl = document.getElementById('status');
-            try {
-                const res = await fetch('https://easydonate.ru', {
-                    headers: { 'Shop-Key': SHOP_KEY }
-                });
-                const data = await res.json();
-
-                if (data.success && Array.isArray(data.response)) {
-                    allProducts = data.response.filter(p => 
-                        !p.servers || p.servers.length === 0 || p.servers.some(s => s.id == SERVER_ID)
-                    );
-                    
-                    if (allProducts.length === 0) {
-                        statusEl.innerText = 'Пока нет созданных товаров для этого сервера в EasyDonate.';
-                    } else {
-                        statusEl.style.display = 'none';
-                        renderProducts(allProducts);
-                    }
-                } else {
-                    statusEl.innerText = 'Ошибка загрузки: ' + (data.response || 'проверьте ключ магазина');
-                }
-            } catch (e) {
-                statusEl.innerText = 'Ошибка соединения с EasyDonate.';
-            }
-        }
-
-        function getCategory(name) {
-            const lower = name.toLowerCase();
-            if (lower.includes('кейс') || lower.includes('case')) return 'cases';
-            if (lower.includes('монет') || lower.includes('coin') || lower.includes('рубл')) return 'coins';
-            return 'ranks';
-        }
-
-        function renderProducts(list) {
-            const grid = document.getElementById('products-grid');
-            grid.innerHTML = '';
-
-            list.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                    <div>
-                        <h3>${item.name}</h3>
-                        <p>${item.description || 'Мгновенная выдача после оплаты'}</p>
-                    </div>
-                    <div>
-                        <div class="price">${item.price} ₽</div>
-                        <button class="buy-btn" onclick="buyProduct(${item.id})">Купить</button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        function filterProducts(category, btn) {
+        function showTab(tabId, btn) {
+            document.getElementById('ranks').classList.add('hidden');
+            document.getElementById('cases').classList.add('hidden');
+            document.getElementById('coins').classList.add('hidden');
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.remove('hidden');
             btn.classList.add('active');
-
-            if (category === 'all') {
-                renderProducts(allProducts);
-            } else {
-                renderProducts(allProducts.filter(p => getCategory(p.name) === category));
-            }
         }
 
-        async function buyProduct(productId) {
+        async function buyProduct(productId, btn) {
+            const nick = document.getElementById('nickname').value.trim();
+            if (!nick) {
+        async function buyProduct(productId, btn) {
             const nick = document.getElementById('nickname').value.trim();
             if (!nick) {
                 alert('Сначала введите ваш игровой ник!');
@@ -259,11 +327,19 @@
                 return;
             }
 
+            const oldText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = 'Создаём счёт...';
+
             const products = JSON.stringify({ [productId]: 1 });
-            const url = `https://easydonate.ru{encodeURIComponent(nick)}&server_id=${SERVER_ID}&products=${encodeURIComponent(products)}`;
+            const host = 'https:/' + '/easydonate.ru';
+            const apiUrl = host + '/api/v3/shop/payment/create'
+                + '?customer=' + encodeURIComponent(nick)
+                + '&server_id=' + SERVER_ID
+                + '&products=' + encodeURIComponent(products);
 
             try {
-                const response = await fetch(url, {
+                const response = await fetch(apiUrl, {
                     headers: { 'Shop-Key': SHOP_KEY }
                 });
                 const data = await response.json();
@@ -271,14 +347,11 @@
                 if (data.success && data.response && data.response.url) {
                     window.location.href = data.response.url;
                 } else {
-                    alert('Ошибка создания платежа: ' + (data.response || 'проверьте настройки кассы в EasyDonate'));
+                    alert('Ошибка EasyDonate: ' + (data.response || 'проверьте настройки кассы в панели'));
+                    btn.disabled = false;
+                    btn.innerText = oldText;
                 }
             } catch (e) {
-                alert('Не удалось связаться с EasyDonate. Попробуйте позже.');
+                window.location.href = 'https:/' + '/fasttime.easydonate.ru';
             }
         }
-
-        loadProducts();
-    </script>
-</body>
-</html>
