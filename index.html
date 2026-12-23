@@ -194,7 +194,6 @@
                 const data = await res.json();
 
                 if (data.success && Array.isArray(data.response)) {
-                    // Оставляем товары, привязанные к нашему серверу
                     allProducts = data.response.filter(p => 
                         !p.servers || p.servers.length === 0 || p.servers.some(s => s.id == SERVER_ID)
                     );
@@ -206,7 +205,7 @@
                         renderProducts(allProducts);
                     }
                 } else {
-                    statusEl.innerText = 'Не удалось загрузить товары. Проверьте настройки магазина.';
+                    statusEl.innerText = 'Ошибка загрузки: ' + (data.response || 'проверьте ключ магазина');
                 }
             } catch (e) {
                 statusEl.innerText = 'Ошибка соединения с EasyDonate.';
