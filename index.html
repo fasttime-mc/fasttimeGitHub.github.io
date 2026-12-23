@@ -3,285 +3,256 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FASTTIME — Официальный магазин сервера</title>
+    <title>Магазин сервера</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #0e0e12; color: #ffffff; line-height: 1.6; }
-
-        header {
-            text-align: center;
-            padding: 70px 20px 50px;
-            background: radial-gradient(circle at top, #241911 0%, #0e0e12 70%);
-            border-bottom: 1px solid #1e1e26;
-        }
-        .logo {
-            font-size: 52px;
-            font-weight: 900;
-            letter-spacing: 3px;
-            background: linear-gradient(90deg, #ff8c00, #ffb703);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 10px;
-        }
-        .subtitle { color: #a0a0b0; font-size: 18px; max-width: 600px; margin: 0 auto 25px; }
-
-        .ip-box {
-            display: inline-flex;
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 12px;
-            background: #181820;
-            border: 1px solid #2e2e3a;
-            padding: 12px 24px;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: 0.2s;
         }
-        .ip-box:hover { border-color: #ff8c00; transform: translateY(-2px); }
-        .ip-text { font-size: 18px; font-weight: bold; color: #fff; }
-        .copy-btn { background: #ff8c00; color: #000; padding: 4px 10px; border-radius: 6px; font-size: 13px; font-weight: bold; }
-        .version { margin-top: 14px; font-size: 14px; color: #707080; }
-
-        .container { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
-        h2 { text-align: center; font-size: 30px; margin-bottom: 35px; color: #fff; }
-
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .nick-box {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+        .nick-box input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #2a2a2a;
+            color: #fff;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .tab-btn {
+            background: #252525;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .tab-btn.active {
+            background: #ff9800;
+            color: #000;
+        }
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 900px;
         }
         .card {
-            background: #181820;
-            border: 1px solid #252530;
-            border-radius: 16px;
-            padding: 26px;
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #2c2c2c;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: 0.25s;
         }
-        .card:hover { border-color: #ff8c00; transform: translateY(-4px); box-shadow: 0 10px 25px rgba(255, 140, 0, 0.1); }
-        .rank-title { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
-        .rank-desc { list-style: none; color: #b0b0c0; font-size: 15px; margin-bottom: 24px; }
-        .rank-desc li { margin-bottom: 8px; padding-left: 18px; position: relative; }
-        .rank-desc li::before { content: "•"; color: #ff8c00; position: absolute; left: 0; font-weight: bold; }
-
-        .price { font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 14px; }
+        .card h3 {
+            margin-top: 0;
+            color: #ff9800;
+        }
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 15px 0;
+        }
         .buy-btn {
-            display: block;
-            width: 100%;
-            text-align: center;
-            background: linear-gradient(90deg, #ff8c00, #ff6b00);
-            color: #000;
-            font-weight: 800;
-            font-size: 16px;
-            padding: 12px;
+            background: #4caf50;
+            color: white;
             border: none;
-            border-radius: 10px;
+            padding: 12px;
+            border-radius: 8px;
             cursor: pointer;
-            transition: 0.2s;
-        }
-        .buy-btn:hover { opacity: 0.9; transform: scale(1.02); }
-
-        .socials { text-align: center; margin: 60px 0 40px; }
-        .social-link {
-            display: inline-block;
-            margin: 6px 10px;
-            padding: 12px 24px;
-            background: #181820;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 10px;
-            border: 1px solid #2e2e3a;
+            font-size: 16px;
             font-weight: bold;
             transition: 0.2s;
         }
-        .social-link:hover { border-color: #ff8c00; color: #ff8c00; }
-
-        footer { text-align: center; padding: 24px; color: #505060; font-size: 14px; border-top: 1px solid #1c1c24; }
-
-        /* Модальное окно оплаты */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.82);
-            z-index: 9999;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
+        .buy-btn:hover {
+            background: #45a049;
         }
-        .modal-box {
-            background: #181820;
-            border: 1px solid #2e2e3a;
-            border-radius: 18px;
-            padding: 28px;
-            width: 100%;
-            max-width: 390px;
-            text-align: center;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-        }
-        .modal-title { color: #ff8c00; font-size: 22px; font-weight: 800; margin-bottom: 6px; }
-        .modal-price { color: #a0a0b0; font-size: 16px; margin-bottom: 20px; }
-        .modal-input {
-            width: 100%;
-            padding: 13px;
-            margin-bottom: 12px;
-            background: #101016;
-            border: 1px solid #2e2e3a;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 16px;
-            outline: none;
-        }
-        .modal-input:focus { border-color: #ff8c00; }
-        .modal-error { color: #ff5252; font-size: 13px; min-height: 20px; margin-bottom: 10px; }
-        .cancel-btn {
-            width: 100%;
-            padding: 11px;
-            margin-top: 10px;
-            background: transparent;
-            color: #808090;
-            border: 1px solid #2e2e3a;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .cancel-btn:hover { color: #fff; border-color: #505060; }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
 
-<header>
-    <div class="logo">FASTTIME</div>
-    <div class="subtitle">Уникальный гриферский сервер с авто-шахтами, кланами и кейсами</div>
-    <div class="ip-box" onclick="copyIP()">
-        <span class="ip-text" id="server-ip">play.fasttime.ru</span>
-        <span class="copy-btn" id="copy-label">Скопировать IP</span>
+    <div class="header">
+        <h1>Донат-магазин сервера</h1>
+        <p>IP: play.yourserver.ru</p>
     </div>
-    <div class="version">Версия игры: Java 1.16.5 — 1.21.11</div>
-</header>
 
-<div class="container">
-    <h2>Привилегии и товары сервера</h2>
-    <div class="grid">
-        <!-- ТОВАР 1: Замени 11111 на реальный ID товара из панели EasyDonate -->
+    <div class="nick-box">
+        <label for="nickname">Ваш игровой ник:</label><br><br>
+        <input type="text" id="nickname" placeholder="Например: FArtUniK">
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('ranks')">Привилегии</button>
+        <button class="tab-btn" onclick="showTab('cases')">Кейсы</button>
+        <button class="tab-btn" onclick="showTab('coins')">Донат-монеты</button>
+    </div>
+
+    <!-- ПРИВИЛЕГИИ -->
+    <div id="ranks" class="grid">
         <div class="card">
-            <div>
-                <div class="rank-title" style="color: #e2e8f0;">ФЛАЙ</div>
-                <ul class="rank-desc">
-                    <li>Доступ к полету /fly</li>
-                    <li>Префикс [Флай] в чате</li>
-                    <li>До 2 точек дома</li>
-                </ul>
-            </div>
-            <div>
-                <div class="price">29 ₽</div>
-                <button onclick="openDonateModal(11111, 'ФЛАЙ', 29)" class="buy-btn">Купить</button>
-            </div>
+            <h3>Вип</h3>
+            <p>Базовые возможности</p>
+            <div class="price">49 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111111)">Купить</button>
         </div>
-
-        <!-- ТОВАР 2: Замени 22222 на реальный ID товара из панели EasyDonate -->
         <div class="card">
-            <div>
-                <div class="rank-title" style="color: #facc15;">ВИП</div>
-                <ul class="rank-desc">
-                    <li>Все права [Флай]</li>
-                    <li>Команды /hat и /feed</li>
-                    <li>До 5 слотов на аукционе</li>
-                </ul>
-            </div>
-            <div>
-                <div class="price">59 ₽</div>
-                <button onclick="openDonateModal(22222, 'ВИП', 59)" class="buy-btn">Купить</button>
-            </div>
+            <h3>Флай</h3>
+            <p>Полёт на сервере</p>
+            <div class="price">99 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111112)">Купить</button>
         </div>
-
-        <!-- ТОВАР 3: Замени 33333 на реальный ID товара из панели EasyDonate -->
         <div class="card">
-            <div>
-                <div class="rank-title" style="color: #38bdf8;">АТЛАС</div>
-                <ul class="rank-desc">
-                    <li>Все права [ВИП]</li>
-                    <li>Уникальный префикс [Атлас]</li>
-                    <li>Доступ к киту /kit atlas</li>
-                    <li>До 10 слотов на аукционе</li>
-                </ul>
-            </div>
-            <div>
-                <div class="price">149 ₽</div>
-                <button onclick="openDonateModal(33333, 'АТЛАС', 149)" class="buy-btn">Купить</button>
-            </div>
+            <h3>Приоритет</h3>
+            <p>Вход без очереди и бонусы</p>
+            <div class="price">149 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111113)">Купить</button>
         </div>
-
-        <!-- ТОВАР 4: Замени 44444 на реальный ID товара из панели EasyDonate -->
         <div class="card">
-            <div>
-                <div class="rank-title" style="color: #f97316;">ДОНАТ-КЕЙС</div>
-                <ul class="rank-desc">
-                    <li>1 ключ от донат-кейса</li>
-                    <li>Шанс выбить любую привилегию</li>
-                    <li>Мгновенная выдача в игре</li>
-                </ul>
-            </div>
-            <div>
-                <div class="price">49 ₽</div>
-                <button onclick="openDonateModal(44444, 'Донат-кейс', 49)" class="buy-btn">Купить</button>
-            </div>
+            <h3>Премиум</h3>
+            <p>Расширенные команды</p>
+            <div class="price">249 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111114)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>Титан</h3>
+            <p>Крутые наборы и права</p>
+            <div class="price">399 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111115)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>Властелин</h3>
+            <p>Почти максимум возможностей</p>
+            <div class="price">599 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111116)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>Атлас</h3>
+            <p>Максимальная привилегия</p>
+            <div class="price">899 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(111117)">Купить</button>
         </div>
     </div>
 
-    <div class="socials">
-        <a href="https://t.me" target="_blank" class="social-link">Наш Telegram</a>
-        <a href="https://vk.com" target="_blank" class="social-link">Группа ВКонтакте</a>
-        <a href="https://discord.com" target="_blank" class="social-link">Discord сервер</a>
+    <!-- КЕЙСЫ -->
+    <div id="cases" class="grid hidden">
+        <div class="card">
+            <h3>Донат-кейс</h3>
+            <p>Шанс выбить топ привилегию</p>
+            <div class="price">79 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(222221)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>Кейс с монетами</h3>
+            <p>Выпадают донат-монеты</p>
+            <div class="price">49 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(222222)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>Кейс с титулами</h3>
+            <p>Уникальные префиксы в чат</p>
+            <div class="price">39 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(222223)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>ПВП-кейс</h3>
+            <p>Топовая броня и оружие</p>
+            <div class="price">59 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(222224)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>Кейс с ресурсами</h3>
+            <p>Редкие ресурсы для развития</p>
+            <div class="price">29 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(222225)">Купить</button>
+        </div>
     </div>
-</div>
 
-<footer>
-    © 2026 FASTTIME. Все права защищены. Сервер не связан с Mojang AB.
-</footer>
-
-<!-- Модальное окно ввода ника и оплаты -->
-<div id="donateModal" class="modal-overlay" onclick="if(event.target === this) closeDonateModal()">
-    <div class="modal-box">
-        <div id="modalTitle" class="modal-title">Покупка</div>
-        <div id="modalPrice" class="modal-price">К оплате: 0 ₽</div>
-
-        <input type="text" id="playerNickInput" class="modal-input" placeholder="Введите ваш ник на сервере" maxlength="20">
-        <div id="modalError" class="modal-error"></div>
-
-        <button id="confirmPayBtn" onclick="processEasyDonate()" class="buy-btn">Перейти к оплате</button>
-        <button onclick="closeDonateModal()" class="cancel-btn">Отмена</button>
+    <!-- ДОНАТ-МОНЕТЫ -->
+    <div id="coins" class="grid hidden">
+        <div class="card">
+            <h3>100 монет</h3>
+            <p>Валюта для /shop и кейсов</p>
+            <div class="price">50 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(333331)">Купить</button>
+        </div>
+        <div class="card">
+            <h3>500 монет</h3>
+            <p>Выгодный набор монет</p>
+            <div class="price">200 ₽</div>
+            <button class="buy-btn" onclick="buyProduct(333332)">Купить</button>
+        </div>
     </div>
-</div>
 
-<script>
-    const ED_SHOP_KEY = "f9fc929a6b13cf54715a66075fdec6c5";
-    const ED_SERVER_ID = 144025;
-        const apiUrl = "https://easydonate.ru" + encodeURIComponent(nick) + "&server_id=" + ED_SERVER_ID + "&products=" + productsJson;
+    <script>
+        // ВСТАВЬ СЮДА СВОИ ДАННЫЕ ИЗ EASYDONATE
+        const SHOP_KEY = 'ВСТАВЬ_СЮДА_КЛЮЧ_МАГАЗИНА';
+        const SERVER_ID = 12345; // Вставь ID твоего сервера из EasyDonate
 
-        const response = await fetch(apiUrl, {
-            method: "GET",
-            headers: {
-                "Shop-Key": ED_SHOP_KEY
-            }
-        });
-
-        const data = await response.json();
-
-        if (data.success && data.response && data.response.url) {
-            window.location.href = data.response.url;
-        } else {
-            errorEl.textContent = "Ошибка кассы: " + (data.response || "Проверьте ID товара");
-            btn.disabled = false;
-            btn.textContent = "Перейти к оплате";
+        function showTab(tabId) {
+            document.querySelectorAll('.grid').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.remove('hidden');
+            event.target.classList.add('active');
         }
-    } catch (e) {
-        errorEl.textContent = "Ошибка соединения. Попробуйте еще раз.";
-        btn.disabled = false;
-        btn.textContent = "Перейти к оплате";
-    }
-}
-</script>
+
+        async function buyProduct(productId) {
+            const nick = document.getElementById('nickname').value.trim();
+            if (!nick) {
+                alert('Сначала введите ваш игровой ник!');
+                return;
+            }
+
+            // Формируем запрос к API EasyDonate для создания платежа
+            const products = JSON.stringify({ [productId]: 1 });
+            const url = `https://easydonate.ru{encodeURIComponent(nick)}&server_id=${SERVER_ID}&products=${encodeURIComponent(products)}`;
+
+            try {
+                const response = await fetch(url, {
+                    headers: { 'Shop-Key': SHOP_KEY }
+                });
+                const data = await response.json();
+
+                if (data.success && data.response && data.response.url) {
+                    window.location.href = data.response.url;
+                } else {
+                    alert('Ошибка создания платежа: ' + (data.response || 'проверьте настройки магазина'));
+                }
+            } catch (e) {
+                alert('Не удалось связаться с EasyDonate. Попробуйте позже.');
+            }
+        }
+    </script>
 </body>
 </html>
+
